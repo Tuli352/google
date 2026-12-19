@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kimatu's Tuli Free Sites Monitor</title>
+<meta name="description" content="Live Google Analytics dashboard for several websites.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div style="display:flex;flex-direction:column;gap:4px;min-width:0">
+      <span class="eyebrow">Google Analytics 4</span>
+      <h1>KIMATU'S TULI FREE SITES MONITOR</h1>
+      <p class="sub" id="range-text">Loading…</p>
+    </div>
+    <span class="pill" id="status" data-state="loading" role="status" aria-live="polite"><i class="led"></i><span id="status-text">Connecting…</span></span>
+  </header>
+
+  <div class="errors" id="errors"></div>
+
+  <div class="controls">
+    <div class="group">
+      <span class="eyebrow">Site</span>
+      <nav class="switch" id="switch" aria-label="Choose a site"></nav>
+    </div>
+    <div class="group">
+      <span class="eyebrow">Period</span>
+      <nav class="switch" id="range-switch" aria-label="Choose a period">
+        <button type="button" data-r="7d" aria-pressed="false">Last 7 days</button>
+        <button type="button" data-r="30d" aria-pressed="false">Last 30 days</button>
+        <button type="button" data-r="90d" aria-pressed="false">Last 90 days</button>
+      </nav>
+    </div>
+  </div>
+
+  <section class="kpis" id="kpis" aria-label="Summary"></section>
+
+  <section class="card" aria-labelledby="ch-title">
+    <h2 id="ch-title">Sessions per day</h2>
+    <p class="hint" id="ch-hint"></p>
+    <div class="legend" id="legend"></div>
+    <div id="chart"></div>
+    <details>
+      <summary>View daily numbers as a table</summary>
+      <div class="table-wrap"><table id="daily-table"></table></div>
+    </details>
+  </section>
+
+  <section class="card" id="roll28" aria-labelledby="r28-title">
+    <h2 id="r28-title">Trend of 28-day active users</h2>
+    <p class="hint">Unique users in the 28 days up to each date, compared with the previous period.</p>
+    <div class="trend-head" id="roll28-head"></div>
+    <div class="legend" id="roll28-legend"></div>
+    <div class="chartbox" id="roll28-chart"></div>
+  </section>
+
+  <section class="card" id="roll7" aria-labelledby="r7-title">
+    <h2 id="r7-title">Trend of 7-day active users</h2>
+    <p class="hint">Unique users in the 7 days up to each date, compared with the previous period.</p>
+    <div class="trend-head" id="roll7-head"></div>
+    <div class="legend" id="roll7-legend"></div>
+    <div class="chartbox" id="roll7-chart"></div>
+  </section>
+
+  <section class="card" id="sites-card" aria-labelledby="st-title">
+    <h2 id="st-title">Sites compared</h2>
+    <p class="hint">Select a site name to open it.</p>
+    <div class="table-wrap"><table id="sites-table"></table></div>
+  </section>
+
+  <section class="grid" id="breakdowns"></section>
+
+  <section class="card" aria-labelledby="cv-title">
+    <h2 id="cv-title">Key events</h2>
+    <p class="hint">Conversions recorded in the selected period</p>
+    <div class="table-wrap"><table id="conv-table"></table></div>
+    <p class="note" id="conv-note" style="margin-top:10px"></p>
+  </section>
+
+  <p class="note">Data comes straight from Google Analytics 4. Today's numbers can still change while Google finishes processing them. In the all-sites view, users are the sum of each site's users.</p>
+</div>
+<div id="tip" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
